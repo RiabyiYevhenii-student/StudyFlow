@@ -22,57 +22,66 @@
 
 <main>
     <h2>Мої завдання</h2>
-    <section>
-        <h3>Додати нове завдання</h3>
-        <form method="post" action="">
-            <p>
-                <label for="name">Назва завдання:</label>
-                <input type="text" id="name" name="name" required>
-            </p>
+    <p>Тут можна переглядати свої завдання та планувати навчання</p>
 
-            <p>
-                <label for="subject">Предмет:</label>
-                <input type="text" id="subject" name="subject" required>
-            </p>
+    <div class="tasks-layout">
+        <section class="panel">
+            <h3>Додати нове завдання</h3>
+            <form>
+                <p>
+                    <label for="name">Назва завдання:</label>
+                    <input type="text" id="name" name="name" placeholder="Наприклад, лабораторна робота" required>
+                </p>
 
-            <p>
-                <label for="date">Дедлайн:</label>
-                <input type="date" id="date" name="date" required>
-            </p>
+                <p>
+                    <label for="subject">Предмет:</label>
+                    <input type="text" id="subject" name="subject"  placeholder="Назва предмета" required>
+                </p>
 
-            <p>
-                <label for="priority">Пріоритет:</label>
-                <select id="priority" name="priority">
-                    <option value="normal">Звичайний</option>
-                    <option value="high">Високий</option>
-                </select>
-            </p>
+                <p>
+                    <label for="date">Дедлайн:</label>
+                    <input type="date" id="date" name="date" required>
+                </p>
 
-            <button type="submit">Додати</button>
-        </form>
-    </section>
+                <p>
+                    <label for="priority">Пріоритет:</label>
+                    <select id="priority" name="priority">
+                        <option value="normal">Звичайний</option>
+                        <option value="high">Високий</option>
+                    </select>
+                </p>
 
-    <section>
-        <h3>Список завдань (демонстрація)</h3>
+                <button type="submit" class="button">Додати</button>
+            </form>
+        </section>
 
-        <ul>
-            <li>
-                <strong>Лабораторна Робота №2</strong>
+        <section class="panel">
+            <h3>Список завдань</h3>
+            <p class="muted">Демонстраційний список</p>
+
+            <article class="task">
+                <h3>Лабораторна робота №2</h3>
                 <p>Предмет: ВОРПЗ</p>
-                <p>Дедлайн: 01.12.2026</p>
-                <p>Пріоритет: Високий</p>
-                <p>Статус: Не виконано</p>
-            </li>
+                <p>Дедлайн 01.12.2026</p>
 
-            <li>
-                <strong>Підготовка до КР</strong>
-                <p>Предмет: Теорія прийняття рішень</p>
-                <p>Дедлайн: 27.11.2026</p>
-                <p>Пріоритет: Звичайний</p>
-                <p>Статус: Не виконано</p>
-            </li>
-        </ul>
-    </section>
+                <div class="task-info">
+                    <span class="priority-high">Високий пріоритет</span>
+                    <span class="task-status">Не виконано</span>
+                </div>
+            </article>
+
+            <article class="task">
+                <h3>Підготовка до КР</h3>
+                <p>Предмет: ТПР</p>
+                <p>Дедлайн 27.11.2026</p>
+
+                <div class="task-info">
+                    <span class="priority-normal">Звичайний пріоритет</span>
+                    <span class="task-status">Не виконано</span>
+                </div>
+            </article>
+        </section>
+    </div>
 </main>
 
 <footer>

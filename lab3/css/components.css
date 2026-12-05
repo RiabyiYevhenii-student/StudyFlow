@@ -102,3 +102,84 @@ progress{
     margin-top: 10px;
     margin-bottom: 0;
 }
+
+.panel{
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    min-width: 0;
+}
+
+form label{
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+form input:not([type="checkbox"]),
+form select,
+form textarea{
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--white);
+    color: var(--text);
+}
+form textarea{
+    resize: vertical;
+}
+form input:focus,
+form select:focus,
+form textarea:focus{
+    border-color: var(--primary);
+}
+
+form input:focus:invalid,
+form textarea:focus:invalid {
+    border-color: var(--error);
+}
+
+button.button{
+    border: none;
+    cursor: pointer;
+}
+.task{
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.task:last-child{
+    border-bottom: none;
+}
+
+.task p{
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.muted{
+    color: var(--muted);
+}
+
+.priority-high,
+.priority-normal,
+.task-status{
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+.priority-high{
+    background-color: #FEE2E2;
+    color: var(--error);
+}
+
+.priority-normal{
+    background-color: #DBEAFE;
+    color: var(--primary);
+}
+
+.task-status{
+    background-color: var(--background);
+    color: var(--muted);
+}

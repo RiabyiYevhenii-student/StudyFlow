@@ -82,3 +82,15 @@ footer p{
     gap: 20px;
     margin-bottom: 20px;
 }
+
+.tasks-layout{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    align-items: start;
+}
+.task-info{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
