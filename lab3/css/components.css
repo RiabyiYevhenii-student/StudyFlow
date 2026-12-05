@@ -1,0 +1,18 @@
+nav a{
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+nav a:hover{
+    background-color: #EFF6FF;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+nav a.active{
+    background-color: #EFF6FF;
+    color: var(--primary);
+    font-weight: bold;
+}
