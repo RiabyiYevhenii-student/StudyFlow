@@ -410,3 +410,56 @@ button.button{
     font-size: 14px;
     margin-bottom:0;
 }
+
+@media (max-width: 700px) {
+    .panel,
+    .card,
+    .progress-box {
+        padding: 18px;
+    }
+
+    .stats {
+        padding: 12px;
+    }
+
+    .stat-number {
+        font-size: 28px;
+    }
+
+    .calendar td {
+        height: 75px;
+    }
+
+    .button {
+        text-align: center;
+    }
+}
+
+.mobile-menu summary {
+    list-style: none;
+    cursor: pointer;
+    color: var(--primary);
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 24px;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+    display: none;
+}
+.mobile-menu[open] summary{
+    background-color: #EFF6FF;
+}
+.mobile-menu nav a{
+    display: block;
+    padding: 12px;
+}
+
+.menu-icon::before{
+    content: '☰';
+}
+.mobile-menu[open] .menu-icon::before{
+    content: "✕"
+}

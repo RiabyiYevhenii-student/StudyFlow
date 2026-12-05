@@ -161,3 +161,111 @@ footer p{
     gap: 10px;
     margin-bottom: 20px;
 }
+
+@media (max-width: 1000px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        width: 100%;
+        margin-left: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px
+    }
+
+    .features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero {
+        gap: 24px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .tasks-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 700px) {
+    main {
+        width: 92%;
+        margin: 24px auto;
+    }
+
+    header {
+        padding: 15px 4%;
+    }
+
+    .hero,
+    .features,
+    .tasks-layout,
+    .contacts-layout,
+    .about-intro,
+    .audience,
+    .deadline-list {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 15px 0;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero img {
+        max-width: 350px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .deadline-item {
+        gap: 12px;
+    }
+}
+@media (max-width: 400px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mobile-menu{
+    display: none;
+}
+
+@media (max-width: 700px) {
+    header {
+        position: relative;
+        flex-wrap: nowrap;
+    }
+    .desktop-nav{
+        display: none;
+    }
+    .mobile-menu{
+        display: block;
+        margin-left: auto;
+    }
+    .mobile-menu nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 15px;
+        background-color: var(--white);
+        border-bottom: 1px solid var(--border);
+        z-index: 10;
+        box-shadow: 0 8px 16px rgba(15,23,42,0.12);
+    }
+}
