@@ -147,3 +147,17 @@ footer p{
 .table-scroll{
     overflow-x: auto;
 }
+
+.contacts-layout{
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.consent{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+}

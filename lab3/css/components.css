@@ -355,3 +355,58 @@ button.button{
     background-color: var(--background);
     color: var(--muted);
 }
+
+.consent label {
+    font-weight: normal;
+    margin: 0;
+}
+
+.consent input{
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+}
+.form-note{
+    margin-top: 20px;
+    padding: 12px;
+    background-color: var(--background);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.contact-topics li{
+    margin-bottom: 12px;
+}
+.contact-topics li::marker{
+    color: var(--primary);
+}
+.faq{
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+}
+
+.faq:last-child{
+    border-bottom: none;
+}
+
+.faq summary{
+    cursor: pointer;
+    font-weight: bold;
+}
+.faq summary:hover{
+    color: var(--primary);
+}
+
+.faq[open] summary{
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.faq p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom:0;
+}
