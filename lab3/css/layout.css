@@ -94,3 +94,33 @@ footer p{
     gap: 10px;
     flex-wrap: wrap;
 }
+
+.calendar-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap:wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.calendar-scroll{
+    overflow-x: auto;
+}
+.calendar-legend{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+.deadline-list{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.deadline-item{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}

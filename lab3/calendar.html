@@ -21,90 +21,124 @@
 </header>
 
 <main>
-    <h2>Календар завдань (демонстраційно)</h2>
-    <p>Тут ви можете переглянути дати здачі навчальних робіт</p>
+    <h2>Календар завдань</h2>
+    <p>Переглядайте дедлайни та плануйте своє навчання заздалегідь.</p>
 
-    <section>
-        <h3>Листопад 2026</h3>
-        <table>
-            <thead>
-            <tr>
-                <th>Пн</th>
-                <th>Вт</th>
-                <th>Ср</th>
-                <th>Чт</th>
-                <th>Пт</th>
-                <th>Сб</th>
-                <th>Нд</th>
-            </tr>
-            </thead>
+    <section class="panel">
+        <div class="calendar-header">
+            <h3>Листопад 2026</h3>
+            <span class="muted">Демонстраційний календар</span>
+        </div>
 
-            <tbody>
-            <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td>1</td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>3</td>
-                <td>4</td>
-                <td>5</td>
-                <td>6</td>
-                <td>7</td>
-                <td>8</td>
-            </tr>
-            <tr>
-                <td>9</td>
-                <td>10</td>
-                <td>11</td>
-                <td>12</td>
-                <td>13</td>
-                <td>14</td>
-                <td>15</td>
-            </tr>
-            <tr>
-                <td>16</td>
-                <td>17</td>
-                <td>18</td>
-                <td>19</td>
-                <td>20</td>
-                <td>21</td>
-                <td>22</td>
-            </tr>
-            <tr>
-                <td>23</td>
-                <td>24</td>
-                <td>25</td>
-                <td>26</td>
-                <td>27<br><a href="tasks.html">КР з ТПР</a> </td>
-                <td>28</td>
-                <td>29</td>
-            </tr>
-            <tr>
-                <td>30</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="calendar-scroll">
+            <table class="calendar">
+                <thead>
+                <tr>
+                    <th>Пн</th>
+                    <th>Вт</th>
+                    <th>Ср</th>
+                    <th>Чт</th>
+                    <th>Пт</th>
+                    <th>Сб</th>
+                    <th>Нд</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td class="empty"></td>
+                        <td class="empty"></td>
+                        <td class="empty"></td>
+                        <td class="empty"></td>
+                        <td class="empty"></td>
+                        <td class="empty"></td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>4</td>
+                        <td>5</td>
+                        <td>6</td>
+                        <td>7</td>
+                        <td>8</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>10</td>
+                        <td>11</td>
+                        <td>12</td>
+                        <td>13</td>
+                        <td>14</td>
+                        <td>15</td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td>17</td>
+                        <td>18</td>
+                        <td>19</td>
+                        <td>20</td>
+                        <td>21</td>
+                        <td>22</td>
+                    </tr>
+                    <tr>
+                        <td>23</td>
+                        <td>24</td>
+                        <td>25</td>
+                        <td>26</td>
+                        <td class="deadline-day">27<a href="tasks.html">КР з ТПР</a></td>
+                        <td>28</td>
+                        <td>29</td>
+                    </tr>
+                    <tr>
+                        <td>30</td>
+                        <td class="next-month deadline-high">1<a href="tasks.html">ЛР №2</a></td>
+                        <td class="next-month">2</td>
+                        <td class="next-month">3</td>
+                        <td class="next-month">4</td>
+                        <td class="next-month">5</td>
+                        <td class="next-month">6</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="calendar-legend">
+            <span><i class = "dot normal-dot"></i>Звичайний пріоритет</span>
+            <span><i class = "dot high-dot"></i>Високий пріоритет</span>
+            <span><i class = "dot weekend-dot"></i>Вихідні</span>
+        </div>
     </section>
 
     <section>
-        <h3>Найближчі дедлайни</h3>
-        <ul>
-            <li>27.11.2026 - Підготовка до КР</li>
-            <li>01.12.2026 - Лабораторна робота №2</li>
-        </ul>
-        <a href="tasks.html">Переглянути всі завдання</a>
+        <h2>Найближчі дедлайни</h2>
+        <div class="deadline-list">
+            <article class="panel deadline item">
+                <div class="deadline-date">
+                    <strong>27</strong>
+                    <span>Листопада</span>
+                </div>
+                <div>
+                    <h3>Підготовка до Кр</h3>
+                    <p>ТПР</p>
+                    <span class="priority-normal">Звичайний пріоритет</span>
+                </div>
+            </article>
+
+            <article class="panel deadline item">
+                <div class="deadline-date">
+                    <strong>01</strong>
+                    <span>Грудня</span>
+                </div>
+                <div>
+                    <h3>Лабораторна робота №2</h3>
+                    <p>ВОРПЗ</p>
+                    <span class="priority-high">Високий пріоритет</span>
+                </div>
+            </article>
+        </div>
+
+        <a href="tasks.html" class="button">Переглянути всі завдання</a>
     </section>
 </main>
 <footer>
