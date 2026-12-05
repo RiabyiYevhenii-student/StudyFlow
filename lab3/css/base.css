@@ -76,3 +76,18 @@ input, select, textarea, button{
     outline: 2px solid var(--primary);
     outline-offset: 3px;
 }
+
+
+:root:has(.theme-switch input:checked){
+    --primary: #93C5FD;
+    --primary-hover: #BFDBFE;
+    --background: #0F172F;
+    --white: #1E293B;
+    --text: #F8FAFC;
+    --muted : #CBD5E1;
+    --success:#86EFAC;
+    --error: #FCA5A5;
+    --border: #475569;
+    color-scheme: dark;
+
+}

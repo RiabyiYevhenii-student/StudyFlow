@@ -463,3 +463,85 @@ button.button{
 .mobile-menu[open] .menu-icon::before{
     content: "✕"
 }
+
+:root:has(.theme-switch input:checked){
+    nav a:hover,
+    nav a.active,
+    .mobile-menu[open] summary,
+    .calendar th,
+    .calendar td:hover,
+    .development-table th,
+    .deadline-date{
+        background-color: #172554;
+    }
+    .button,
+    .button:hover{
+        color:#0F172A
+    }
+    .priority-high,
+    .calendar td.deadline-high{
+        background-color: #450A0A;
+        color: var(--error);
+    }
+    .priority-normal,
+    .stage-current,
+    .calendar td.deadline-day{
+        background-color: #172554;
+        color: var(--primary);
+    }
+    .stage-done{
+        background-color: #14532D;
+        color: var(--success);
+    }
+    .cars:hover{
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *{
+        transition: none;
+    }
+    .card:hover{
+        transform: none;
+    }
+}
+.theme-switch{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--white);
+    cursor: pointer;
+}
+
+.theme-switch input{
+    position: absolute;
+    inset:0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor:pointer;
+}
+
+.theme-icon::before{
+    content: '☾';
+    font-size: 26px;
+    color: var(--primary);
+}
+.theme-switch:hover{
+    border-color: var(--primary);
+}
+.theme-switch:focus-within{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+.theme-switch input:checked + .thene-icon::before{
+    content: "☀";
+}
