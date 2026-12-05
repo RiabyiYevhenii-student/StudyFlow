@@ -297,3 +297,61 @@ button.button{
 .deadline-item p{
     color: var(--muted);
 }
+
+.instructions{
+    padding-left:25px;
+    margin-bottom: 24px;
+}
+.instructions li{
+    padding: 6px 0;
+}
+.instructions li::marker{
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.development-table{
+    width: 100%;
+    min-width:520px;
+    border-collapse: collapse;
+}
+
+.development-table th,
+.development-table td{
+    padding: 16px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+.development-table th{
+    background-color: #EFF6FF;
+    color: var(--primary);
+}
+
+.development-table tbody tr:hover{
+    background-color: var(--background);
+}
+
+.stage-done,
+.stage-current,
+.stage-planned{
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.stage-done{
+    background-color: #DCFCE7;
+    color: var(--success);
+}
+
+.stage-current{
+    background-color: #DBEAFE;
+    color: var(--primary);
+}
+
+.stage-planned{
+    background-color: var(--background);
+    color: var(--muted);
+}
