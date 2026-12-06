@@ -542,6 +542,6 @@ button.button{
     outline: 2px solid var(--primary);
     outline-offset: 3px;
 }
-.theme-switch input:checked + .thene-icon::before{
+.theme-switch input:checked + .theme-icon::before{
     content: "☀";
 }
