@@ -97,7 +97,7 @@ progress{
     height: 18px;
     accent-color: var(--primary);
 }
-.progress-box{
+.progress-box p {
     color: var(--muted);
     margin-top: 10px;
     margin-bottom: 0;
@@ -241,7 +241,7 @@ button.button{
     overflow-wrap: anywhere;
 }
 
-.calendar td.deadline.high a{
+.calendar td.deadline-high a{
     color: var(--error)
 }
 
@@ -418,7 +418,7 @@ button.button{
         padding: 18px;
     }
 
-    .stats {
+    .stat {
         padding: 12px;
     }
 
@@ -493,7 +493,7 @@ button.button{
         background-color: #14532D;
         color: var(--success);
     }
-    .cars:hover{
+    .card:hover{
         box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     }
 }
