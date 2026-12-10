@@ -135,6 +135,11 @@ const taskForm = document.getElementById('task-form');
 const taskList = document.getElementById('task-list');
 const emptyTask = document.getElementById('empty-tasks');
 
+let tasks =[];
+if(localStorage.getItem('tasks')){
+    tasks = JSON.parse(localStorage.getItem('tasks'));
+}
+
 if(taskForm){
     taskForm.addEventListener('submit', function (event) {
         event.preventDefault();
@@ -147,30 +152,33 @@ if(taskForm){
         if (name==="" || subject==="" || date===""){
             return;
         }
-        addTask(name, subject, date, priority);
+        const newTask = {id: Date.now(), name: name, subject: subject, date: date, priority: priority, completed: false};
+        tasks.push(newTask);
+        saveTasks();
+        addTask(newTask);
         taskForm.reset();
     });
 }
 
-function addTask(name, subject, date, priority) {
+function addTask(taskData) {
     const task = document.createElement('article');
     task.classList.add('task');
 
     const title = document.createElement('h3');
-    title.textContent = name;
+    title.textContent = taskData.name;
 
     const subjectText = document.createElement('p');
-    subjectText.textContent = "Предмет: " + subject;
+    subjectText.textContent = "Предмет: " + taskData.subject;
 
     const deadline = document.createElement('p');
-    deadline.textContent = "Дедлайн: "+ date;
+    deadline.textContent = "Дедлайн: "+ taskData.date;
 
     const info = document.createElement('div');
     info.classList.add('task-info');
 
     const priorityText = document.createElement('span');
 
-    if(priority==="high"){
+    if(taskData.priority==="high"){
         priorityText.classList.add('priority-high');
         priorityText.textContent = "Високий пріоритет";
     } else {
@@ -196,19 +204,32 @@ function addTask(name, subject, date, priority) {
     deleteButton.textContent ="Видалити";
     deleteButton.classList.add('delete-button');
 
+    if (taskData.completed){
+        task.classList.add('task-completed');
+        status.textContent ="Виконано";
+        completeButton.textContent="Відновити";
+    }
+
     completeButton.addEventListener('click', function () {
-        if (task.classList.contains('task-completed')) {
+        if (taskData.completed) {
+            taskData.completed = false;
             task.classList.remove('task-completed');
-            status.textContent ="Не виконано";
-            completeButton.textContent ="Виконано";
+            status.textContent = 'Не виконано';
+            completeButton.textContent = "Виконано";
         } else{
+            taskData.completed = true;
             task.classList.add('task-completed');
             status.textContent="Виконано";
-            completeButton.textContent ="Відновити";
+            completeButton.textContent="Відновити";
         }
+        saveTasks();
     });
 
     deleteButton.addEventListener('click', function () {
+        tasks = tasks.filter(function (item) {
+            return item.id !== taskData.id;
+        });
+        saveTasks();
         task.remove();
         if (taskList.children.length === 0) {
             emptyTask.hidden = false;
@@ -220,4 +241,14 @@ function addTask(name, subject, date, priority) {
 
     taskList.append(task);
     emptyTask.hidden = true;
+}
+
+function saveTasks(){
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+}
+
+if (taskList){
+    tasks.forEach(function (item) {
+        addTask(item);
+    });
 }
