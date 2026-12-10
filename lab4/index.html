@@ -78,28 +78,26 @@
 
     <section>
         <h2>Мій навчальний прогрес</h2>
-        <p>Приклад статистики навчальних завдань</p>
+        <p>Статистика моїх навчальних завдань</p>
 
         <div class="stats">
             <div class="stat">
-                <span class="stat-number">2</span>
+                <span class="stat-number" id="total-tasks">0</span>
                 <p>Усього завдань</p>
             </div>
-
             <div class="stat">
-                <span class="stat-number completed">0</span>
+                <span class="stat-number completed" id="completed-tasks">0</span>
                 <p>Виконано</p>
             </div>
             <div class="stat">
-                <span class="stat-number">2</span>
+                <span class="stat-number" id="remaining-tasks">0</span>
                 <p>Залишилось</p>
             </div>
         </div>
-
         <div class="progress-box">
             <h3>Прогрес виконання</h3>
-            <progress value="0" max="2">0%</progress>
-            <p>Виконано 0 з 2 завдань</p>
+            <progress id="task-progress" value="0" max="100">0%</progress>
+            <p id="progress-text">Виконано 0 з 0 завдань</p>
         </div>
     </section>
 </main>

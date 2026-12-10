@@ -459,3 +459,32 @@ function renderDeadline(){
 }
 
 renderDeadline();
+
+function renderStats(){
+    const totalTasks = document.getElementById('total-tasks');
+    const completedTasks = document.getElementById('completed-tasks');
+    const remainingTasks = document.getElementById('remaining-tasks');
+    const taskProgress = document.getElementById('task-progress');
+    const progressText = document.getElementById('progress-text');
+
+    if(!totalTasks){
+        return;
+    }
+
+    const total = tasks.length;
+    const completed = tasks.filter(function (item) {
+        return item.completed;
+    }).length;
+    const remaining = total - completed;
+    let percent = 0;
+    if(total >0){
+        percent = Math.round(completed / total *100);
+    }
+
+    totalTasks.textContent = total;
+    completedTasks.textContent = completed;
+    remainingTasks.textContent = remaining;
+    taskProgress.value = percent;
+    progressText.textContent = "Виконано "+ completed + " з " + total + " завдань (" +percent + "%)";
+}
+renderStats();
