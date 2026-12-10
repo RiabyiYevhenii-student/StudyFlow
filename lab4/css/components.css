@@ -19,7 +19,7 @@ nav a.active{
 
 .subtitle{
     color: var(--primary);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -71,7 +71,7 @@ nav a.active{
     text-align: center;
 }
 .stat-number{
-    font-size: 36px;
+    font-size: 2.25rem;
     font-weight: bold;
     color: var(--primary);
 }
@@ -407,7 +407,7 @@ button.button{
 
 .faq p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 0.875rem;
     margin-bottom:0;
 }
 
@@ -423,7 +423,7 @@ button.button{
     }
 
     .stat-number {
-        font-size: 28px;
+        font-size: 1.75rem;
     }
 
     .calendar td {
@@ -554,11 +554,11 @@ button.button{
     border-radius: 8px;
     padding: 16px;
     margin-top: 24px;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 #current-date{
-    font-size: 14px;
+    font-size: 0.875rem;
     margin-top: 5px;
     color: var(--muted);
 }
@@ -661,4 +661,16 @@ form .invalid{
 .calendar-task-completed{
     text-decoration: line-through;
     opacity: 0.6;
+}
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--text);
+    flex-shrink: 0;
+}
+
+.brand:hover{
+    color: var(--primary);
+    text-decoration: none;
 }

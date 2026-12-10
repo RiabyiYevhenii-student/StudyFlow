@@ -56,6 +56,11 @@ navLinks.forEach(function (link) {
 });
 
 let fontSize = 16;
+if (localStorage.getItem('fontSize')) {
+    fontSize=Number(localStorage.getItem('fontSize'));
+}
+document.documentElement.style.fontSize = fontSize+"px";
+
 document.addEventListener('keydown', function (event) {
     if (event.target.matches("input, textarea, select")) {
         return;
@@ -66,8 +71,11 @@ document.addEventListener('keydown', function (event) {
     } else if (event.key ==="ArrowDown" && fontSize > 12) {
         fontSize--;
         event.preventDefault();
+    } else{
+        return;
     }
     document.documentElement.style.fontSize = fontSize + 'px';
+    localStorage.setItem("fontSize", fontSize);
 });
 
 const contactForm = document.getElementById('contact-form');
