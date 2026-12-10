@@ -42,8 +42,12 @@
 
     <section class="panel">
         <div class="calendar-header">
-            <h3>Листопад 2026</h3>
-            <span class="muted">Демонстраційний календар</span>
+            <h3 id="calendar-title"></h3>
+            <div class="calendar-buttons">
+                <button type="button" id="prev-month" aria-label="Попередній місяць">⬅</button>
+                <button type="button" id="today-month">Сьогодні</button>
+                <button type="button" id="next-month" aria-label="Наступний місяць">➔</button>
+            </div>
         </div>
 
         <div class="calendar-scroll">
@@ -60,62 +64,7 @@
                 </tr>
                 </thead>
 
-                <tbody>
-                    <tr>
-                        <td class="empty"></td>
-                        <td class="empty"></td>
-                        <td class="empty"></td>
-                        <td class="empty"></td>
-                        <td class="empty"></td>
-                        <td class="empty"></td>
-                        <td>1</td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>3</td>
-                        <td>4</td>
-                        <td>5</td>
-                        <td>6</td>
-                        <td>7</td>
-                        <td>8</td>
-                    </tr>
-                    <tr>
-                        <td>9</td>
-                        <td>10</td>
-                        <td>11</td>
-                        <td>12</td>
-                        <td>13</td>
-                        <td>14</td>
-                        <td>15</td>
-                    </tr>
-                    <tr>
-                        <td>16</td>
-                        <td>17</td>
-                        <td>18</td>
-                        <td>19</td>
-                        <td>20</td>
-                        <td>21</td>
-                        <td>22</td>
-                    </tr>
-                    <tr>
-                        <td>23</td>
-                        <td>24</td>
-                        <td>25</td>
-                        <td>26</td>
-                        <td class="deadline-day">27<a href="tasks.html">КР з ТПР</a></td>
-                        <td>28</td>
-                        <td>29</td>
-                    </tr>
-                    <tr>
-                        <td>30</td>
-                        <td class="next-month deadline-high">1<a href="tasks.html">ЛР №2</a></td>
-                        <td class="next-month">2</td>
-                        <td class="next-month">3</td>
-                        <td class="next-month">4</td>
-                        <td class="next-month">5</td>
-                        <td class="next-month">6</td>
-                    </tr>
-                </tbody>
+                <tbody id="calendar-body"></tbody>
             </table>
         </div>
 
@@ -128,31 +77,7 @@
 
     <section>
         <h2>Найближчі дедлайни</h2>
-        <div class="deadline-list">
-            <article class="panel deadline-item">
-                <div class="deadline-date">
-                    <strong>27</strong>
-                    <span>Листопада</span>
-                </div>
-                <div>
-                    <h3>Підготовка до Кр</h3>
-                    <p>ТПР</p>
-                    <span class="priority-normal">Звичайний пріоритет</span>
-                </div>
-            </article>
-
-            <article class="panel deadline-item">
-                <div class="deadline-date">
-                    <strong>01</strong>
-                    <span>Грудня</span>
-                </div>
-                <div>
-                    <h3>Лабораторна робота №2</h3>
-                    <p>ВОРПЗ</p>
-                    <span class="priority-high">Високий пріоритет</span>
-                </div>
-            </article>
-        </div>
+        <div class="deadline-list" id="deadline-list"></div>
 
         <a href="tasks.html" class="button">Переглянути всі завдання</a>
     </section>

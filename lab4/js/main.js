@@ -303,3 +303,159 @@ function renderTasks(){
         addTask(item);
     });
 }
+
+const calendarBody = document.getElementById('calendar-body');
+const calendarTitle = document.getElementById('calendar-title');
+const prevMonth = document.getElementById('prev-month');
+const nextMonth = document.getElementById('next-month');
+const todayMonth = document.getElementById('today-month');
+
+let currentMonth = today.getMonth();
+let currentYear = today.getFullYear();
+
+function renderCalendar(){
+    calendarBody.innerHTML = '';
+    const firstDay = new Date(currentYear, currentMonth, 1);
+    const lastDay = new Date(currentYear, currentMonth +1, 0);
+
+    calendarTitle.textContent = firstDay.toLocaleDateString('uk-UA', {month:"long", year:"numeric"});
+
+    const startDay = (firstDay.getDay() + 6) % 7;
+    const daysInMonth = lastDay.getDate();
+
+    let day =1;
+    for (let week =0; week<6;week++) {
+        const row = document.createElement('tr');
+        for(let column=0;column<7;column++){
+            const cell = document.createElement('td');
+
+            if ((week===0 && column < startDay) || day > daysInMonth){
+                cell.classList.add("empty");
+            } else{
+                cell.textContent = day;
+
+                if(day === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear()){
+                    cell.classList.add("today");
+                }
+                const date = currentYear+ "-" + String(currentMonth +1).padStart(2, "0")+"-"+String(day).padStart(2, "0");
+                addCalendarTasks(cell, date);
+                day++;
+            }
+            row.append(cell);
+        }
+        calendarBody.append(row);
+        if(day>daysInMonth){
+            break;
+        }
+    }
+}
+
+function addCalendarTasks(cell, date){
+    const dayTasks = tasks.filter(function (item) {
+        return item.date === date;
+    });
+    dayTasks.forEach(function (item) {
+        const link = document.createElement('a');
+        link.href="tasks.html";
+        link.textContent = item.name;
+
+        if (item.priority === "high"){
+            cell.classList.add("deadline-high");
+        } else{
+            cell.classList.add("deadline-day");
+        }
+
+        if(item.completed){
+            link.classList.add("calendar-task-completed");
+        }
+        cell.append(link);
+    });
+}
+
+if (calendarBody){
+    prevMonth.addEventListener('click', function(){
+        currentMonth--;
+        if(currentMonth<0){
+            currentMonth=11;
+            currentYear--;
+        }
+        renderCalendar();
+    });
+    nextMonth.addEventListener('click', function(){
+        currentMonth++;
+        if(currentMonth>11){
+            currentMonth=0;
+            currentYear++;
+        }
+        renderCalendar();
+    })
+    todayMonth.addEventListener('click', function(){
+        currentMonth=today.getMonth();
+        currentYear=today.getFullYear();
+        renderCalendar();
+    });
+    renderCalendar();
+}
+
+function renderDeadline(){
+    const deadlineList = document.getElementById('deadline-list');
+    if(!deadlineList){
+        return;
+    }
+
+    deadlineList.innerHTML = '';
+    const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    let upcoming = tasks.filter(function (item) {
+        return !item.completed && new Date(item.date + "T00:00:00") >= todayDate;
+    });
+
+    upcoming.sort(function(a, b){
+        return new Date(a.date) - new Date(b.date);
+    });
+
+    upcoming = upcoming.slice(0,4);
+    if(upcoming.length === 0){
+        const text = document.createElement("p");
+        text.textContent = "Найближчих дедлайнів немає.";
+        text.classList.add("muted");
+        deadlineList.appendChild(text);
+    }
+
+    upcoming.forEach(function (item) {
+        const card = document.createElement('article');
+        card.classList.add('panel', "deadline-item");
+
+        const dateBlock = document.createElement('div');
+        dateBlock.classList.add("deadline-date");
+
+        const date = new Date(item.date + "T00:00:00");
+
+        const day = document.createElement('strong');
+        day.textContent = date.getDate();
+
+        const month = document.createElement('span');
+        month.textContent = date.toLocaleDateString("uk-UA", {month:"long"});
+
+        dateBlock.append(day,month);
+
+        const info = document.createElement('div');
+        const title = document.createElement('h3');
+        title.textContent = item.name;
+        const subject = document.createElement('p');
+        subject.textContent = item.subject;
+        const priority = document.createElement('span');
+
+        if(item.priority === "high"){
+            priority.classList.add("priority-high");
+            priority.textContent = "Високий пріоритет";
+        } else{
+            priority.classList.add("priority-normal");
+            priority.textContent = "Звичайний пріоритет";
+        }
+        info.append(title, subject, priority);
+        card.append(dateBlock, info);
+        deadlineList.append(card);
+    });
+}
+
+renderDeadline();
