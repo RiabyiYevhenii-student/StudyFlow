@@ -569,11 +569,11 @@ button.button{
 }
 
 .form-error{
-    display:block;
-    color: var(--error);
-    font-size: 0.875rem;
-    margin-top: 4px;
-}
+     display:block;
+     color: var(--error);
+     font-size: 0.875rem;
+     margin-top: 4px;
+ }
 
 form .invalid{
     border-color: var(--error);
@@ -584,4 +584,31 @@ form .invalid{
     color: var(--success);
     font-weight: bold;
     margin-top: 16px;
+}
+
+.task-buttons{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.task-buttons button{
+    padding: 8px 14px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+}
+
+.delete-button{
+    background-color: var(--error);
+    color: var(--white);
+}
+
+.task-completed h3{
+    text-decoration: line-through;
+    color: var(--muted);
+}
+.task-completed .task-status{
+    color: var(--success);
 }

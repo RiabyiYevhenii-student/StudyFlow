@@ -43,7 +43,7 @@
     <div class="tasks-layout">
         <section class="panel">
             <h3>Додати нове завдання</h3>
-            <form>
+            <form id="task-form">
                 <p>
                     <label for="name">Назва завдання:</label>
                     <input type="text" id="name" name="name" placeholder="Наприклад, лабораторна робота" required>
@@ -72,30 +72,9 @@
         </section>
 
         <section class="panel">
-            <h3>Список завдань</h3>
-            <p class="muted">Демонстраційний список</p>
-
-            <article class="task">
-                <h3>Лабораторна робота №2</h3>
-                <p>Предмет: ВОРПЗ</p>
-                <p>Дедлайн 01.12.2026</p>
-
-                <div class="task-info">
-                    <span class="priority-high">Високий пріоритет</span>
-                    <span class="task-status">Не виконано</span>
-                </div>
-            </article>
-
-            <article class="task">
-                <h3>Підготовка до КР</h3>
-                <p>Предмет: ТПР</p>
-                <p>Дедлайн 27.11.2026</p>
-
-                <div class="task-info">
-                    <span class="priority-normal">Звичайний пріоритет</span>
-                    <span class="task-status">Не виконано</span>
-                </div>
-            </article>
+            <h3>Список Завдань</h3>
+            <p class="muted" id="empty-tasks">Поки що завдань немає.</p>
+            <div id="task-list"></div>
         </section>
     </div>
 </main>

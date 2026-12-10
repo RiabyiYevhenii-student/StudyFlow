@@ -130,3 +130,94 @@ function showError(field, text) {
     const error = document.getElementById(field.id+ "-error");
     error.textContent = text;
 }
+
+const taskForm = document.getElementById('task-form');
+const taskList = document.getElementById('task-list');
+const emptyTask = document.getElementById('empty-tasks');
+
+if(taskForm){
+    taskForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const date = document.getElementById('date').value;
+        const priority = document.getElementById('priority').value;
+
+        if (name==="" || subject==="" || date===""){
+            return;
+        }
+        addTask(name, subject, date, priority);
+        taskForm.reset();
+    });
+}
+
+function addTask(name, subject, date, priority) {
+    const task = document.createElement('article');
+    task.classList.add('task');
+
+    const title = document.createElement('h3');
+    title.textContent = name;
+
+    const subjectText = document.createElement('p');
+    subjectText.textContent = "Предмет: " + subject;
+
+    const deadline = document.createElement('p');
+    deadline.textContent = "Дедлайн: "+ date;
+
+    const info = document.createElement('div');
+    info.classList.add('task-info');
+
+    const priorityText = document.createElement('span');
+
+    if(priority==="high"){
+        priorityText.classList.add('priority-high');
+        priorityText.textContent = "Високий пріоритет";
+    } else {
+        priorityText.classList.add('priority-normal');
+        priorityText.textContent = "Звичайний пріоритет";
+    }
+
+    const status = document.createElement('span');
+    status.classList.add('task-status');
+    status.textContent = "Не виконано";
+
+    info.append(priorityText, status);
+    task.append(title, subjectText, deadline, info);
+
+    const buttons = document.createElement("div");
+    buttons.classList.add('task-buttons');
+
+    const completeButton = document.createElement('button');
+    completeButton.textContent ="Виконано";
+    completeButton.classList.add('button');
+
+    const deleteButton = document.createElement('button');
+    deleteButton.textContent ="Видалити";
+    deleteButton.classList.add('delete-button');
+
+    completeButton.addEventListener('click', function () {
+        if (task.classList.contains('task-completed')) {
+            task.classList.remove('task-completed');
+            status.textContent ="Не виконано";
+            completeButton.textContent ="Виконано";
+        } else{
+            task.classList.add('task-completed');
+            status.textContent="Виконано";
+            completeButton.textContent ="Відновити";
+        }
+    });
+
+    deleteButton.addEventListener('click', function () {
+        task.remove();
+        if (taskList.children.length === 0) {
+            emptyTask.hidden = false;
+        }
+    });
+
+    buttons.append(completeButton, deleteButton);
+    task.append(buttons);
+
+    taskList.append(task);
+    emptyTask.hidden = true;
+}
