@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання - StudyFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <img src="images/logo.svg" alt="Логотип StudyFlow" width="50">
+    <h1>StudyFlow</h1>
+    <nav class="desktop-nav">
+        <a href="index.html">Головна</a>
+        <a href="tasks.html" class="active">Завдання</a>
+        <a href="calendar.html">Календар</a>
+        <a href="about.html">Про сервіс</a>
+        <a href="contacts.html">Контакти</a>
+    </nav>
+    <details class="mobile-menu">
+        <summary aria-label="Меню навігації">
+            <span class="menu-icon"></span>
+        </summary>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="tasks.html" class="active">Завдання</a>
+            <a href="calendar.html">Календар</a>
+            <a href="about.html">Про сервіс</a>
+            <a href="contacts.html">Контакти</a>
+        </nav>
+    </details>
+    <label class="theme-switch">
+        <input type="checkbox" aria-label="Зміни колірну тему">
+        <span class="theme-icon"></span>
+    </label>
+</header>
+
+<main>
+    <h2>Мої завдання</h2>
+    <p>Тут можна переглядати свої завдання та планувати навчання</p>
+
+    <div class="tasks-layout">
+        <section class="panel">
+            <h3>Додати нове завдання</h3>
+            <form>
+                <p>
+                    <label for="name">Назва завдання:</label>
+                    <input type="text" id="name" name="name" placeholder="Наприклад, лабораторна робота" required>
+                </p>
+
+                <p>
+                    <label for="subject">Предмет:</label>
+                    <input type="text" id="subject" name="subject"  placeholder="Назва предмета" required>
+                </p>
+
+                <p>
+                    <label for="date">Дедлайн:</label>
+                    <input type="date" id="date" name="date" required>
+                </p>
+
+                <p>
+                    <label for="priority">Пріоритет:</label>
+                    <select id="priority" name="priority">
+                        <option value="normal">Звичайний</option>
+                        <option value="high">Високий</option>
+                    </select>
+                </p>
+
+                <button type="submit" class="button">Додати</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h3>Список завдань</h3>
+            <p class="muted">Демонстраційний список</p>
+
+            <article class="task">
+                <h3>Лабораторна робота №2</h3>
+                <p>Предмет: ВОРПЗ</p>
+                <p>Дедлайн 01.12.2026</p>
+
+                <div class="task-info">
+                    <span class="priority-high">Високий пріоритет</span>
+                    <span class="task-status">Не виконано</span>
+                </div>
+            </article>
+
+            <article class="task">
+                <h3>Підготовка до КР</h3>
+                <p>Предмет: ТПР</p>
+                <p>Дедлайн 27.11.2026</p>
+
+                <div class="task-info">
+                    <span class="priority-normal">Звичайний пріоритет</span>
+                    <span class="task-status">Не виконано</span>
+                </div>
+            </article>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <p>StudyFlow 2026</p>
+</footer>
+
+<script src="./js/main.js"></script>
+</body>
+</html>

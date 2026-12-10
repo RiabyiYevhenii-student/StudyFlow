@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про сервіс - StudyFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <img src="images/logo.svg" alt="Логотип StudyFlow" width="50">
+    <h1>StudyFlow</h1>
+    <nav class="desktop-nav">
+        <a href="index.html">Головна</a>
+        <a href="tasks.html">Завдання</a>
+        <a href="calendar.html">Календар</a>
+        <a href="about.html" class="active">Про сервіс</a>
+        <a href="contacts.html">Контакти</a>
+    </nav>
+    <details class="mobile-menu">
+        <summary aria-label="Меню навігації">
+            <span class="menu-icon"></span>
+        </summary>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="calendar.html">Календар</a>
+            <a href="about.html" class="active">Про сервіс</a>
+            <a href="contacts.html">Контакти</a>
+        </nav>
+    </details>
+    <label class="theme-switch">
+        <input type="checkbox" aria-label="Зміни колірну тему">
+        <span class="theme-icon"></span>
+    </label>
+</header>
+
+<main>
+    <h2>Про наш сервіс</h2>
+    <section class="about-intro panel">
+        <div>
+            <p class="subtitle">Ідея нашого проєкту</p>
+            <h2>Чому ми створили продукт StudyFlow?</h2>
+
+            <p>Під час навчання студенти дуже часто отримують багато завдань з різних предметів. Досить незручно шукати дедлайни в різних чатах та/або навчальних платформах</p>
+            <p>Тому ми вирішили створити сайт, на якому можна зберігати всі свої навчальні завдання в одному місці</p>
+        </div>
+        <img src="images/planner.svg" alt="Ілюстрація навчання планувальника">
+    </section>
+
+    <section>
+        <h2>Для кого цей сайт?</h2>
+        <div class="audience">
+            <article class="card">
+                <span class="card-number">01</span>
+                <h3>Студент</h3>
+                <p>Для студентів університетів та коледжів, які мають багато навчальних завдань.</p>
+            </article>
+
+            <article class="card">
+                <span class="card-number">02</span>
+                <h3>Учні</h3>
+                <p>Для учнів старших класів, які хочуть краще організувати своє навчання.</p>
+            </article>
+
+            <article class="card">
+                <span class="card-number">03</span>
+                <h3>Самостійне навчання</h3>
+                <p>Для людей, які навчаються самостійно та хочуть контролювати свій прогрес.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Як користуватись сервісом StudyFlow?</h2>
+        <ol class="instructions">
+            <li>Перейти на сторінку із завданнями.</li>
+            <li>Вказати назву завдання та предмет.</li>
+            <li>Обрати дедлайн та пріоритет.</li>
+            <li>Переглядати свої дедлайни в календарі.</li>
+            <li>Відмічати виконані завдання.</li>
+        </ol>
+        <p class="muted">Повний функціонал буде доступний після завершення наступного етапу розробки.</p>
+        <a href="tasks.html" class="button">Перейти до завдань</a>
+    </section>
+
+    <section class="panel">
+        <h2>Етапи розробки</h2>
+        <div class="table-scroll">
+            <table class="development-table">
+                <thead>
+                <tr>
+                    <th>Етап</th>
+                    <th>Опис</th>
+                    <th>Статус</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>ЛР1</td>
+                        <td>Планування проєкту</td>
+                        <td><span class="stage-done">Виконано</span></td>
+                    </tr>
+                    <tr>
+                        <td>ЛР2</td>
+                        <td>Створення HTML-сторінок</td>
+                        <td><span class="stage-done">Виконано</span></td>
+                    </tr>
+                    <tr>
+                        <td>ЛР3</td>
+                        <td>Оформлення сайту за допомогою CSS</td>
+                        <td><span class="stage-done">Виконано</span></td>
+                    </tr>
+                    <tr>
+                        <td>ЛР4</td>
+                        <td>Додавання функціоналу на JavaScript</td>
+                        <td><span class="stage-planned">Заплановано</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>StudyFlow 2026</p>
+</footer>
+
+<script src="./js/main.js"></script>
+</body>
+</html>

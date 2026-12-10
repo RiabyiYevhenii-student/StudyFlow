@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти - StudyFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <img src="images/logo.svg" alt="Логотип StudyFlow" width="50">
+    <h1>StudyFlow</h1>
+    <nav class="desktop-nav">
+        <a href="index.html">Головна</a>
+        <a href="tasks.html">Завдання</a>
+        <a href="calendar.html">Календар</a>
+        <a href="about.html">Про сервіс</a>
+        <a href="contacts.html" class="active">Контакти</a>
+    </nav>
+    <details class="mobile-menu">
+        <summary aria-label="Меню навігації">
+            <span class="menu-icon"></span>
+        </summary>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="calendar.html">Календар</a>
+            <a href="about.html">Про сервіс</a>
+            <a href="contacts.html" class="active">Контакти</a>
+        </nav>
+    </details>
+    <label class="theme-switch">
+        <input type="checkbox" aria-label="Зміни колірну тему">
+        <span class="theme-icon"></span>
+    </label>
+</header>
+
+<main>
+    <h2>Зворотний зв'язок</h2>
+    <p>Якщо у вас є питання або пропозиції щодо покращення якості нашого сервісу, заповніть форму нижче</p>
+    <div class="contacts-layout">
+        <section class="panel">
+            <h3>Написати повідомлення</h3>
+
+            <form>
+                <p>
+                    <label for="name">Ваше ім'я:</label>
+                    <input type="text" id="name" name="name" placeholder="Введіть своє ім'я" required>
+                </p>
+
+                <p>
+                    <label for="email">Електронна пошта:</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                </p>
+
+                <p>
+                    <label for="topic">Тема повідомлення:</label>
+                    <input type="text" id="topic" name="topic" placeholder="Коротко про ваше питання" required>
+                </p>
+
+                <p>
+                    <label for="message">Повідомлення:</label>
+                    <textarea id="message" name="message" rows="5" minlength="10" maxlength="1000" placeholder="Напишіть ваше повідомлення" required></textarea>
+                    <small class="muted">Від 10 до 1000 символів.</small>
+                </p>
+
+                <div class="consent">
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <label for="consent">Погоджуюсь на обробку введених даних</label>
+                </div>
+                <button type="submit" class="button">Надіслати</button>
+            </form>
+            <p class="form-note">На даному етапі форма працює лише у демонстраційному режимі</p>
+        </section>
+        <div>
+            <section class="panel">
+                <h3>З яких питань можна звернутися?</h3>
+                <ul class="contact-topics">
+                    <li>Пропозиції щодо покращення сервісу.</li>
+                    <li>Помилки в роботі сайту.</li>
+                    <li>Ідеї для нового функціоналу.</li>
+                    <li>Загальні питання про StudyFlow</li>
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h3>Часті запитання</h3>
+                <details class="faq">
+                    <summary>Чи є StudyFlow безкоштовним?</summary>
+                    <p>Так, StudyFlow створений як безкоштовний навчальний планувальник</p>
+                </details>
+                <details class="faq">
+                    <summary>Чи потрібна реєстрація?</summary>
+                    <p>Для першої версії сервісу реєстрація не потрібна</p>
+                </details>
+                <details class="faq">
+                    <summary>Де будуть зберігатися завдання?</summary>
+                    <p>Завдання будуть зберігатися локально у браузері користувача.</p>
+                </details>
+                <details class="faq">
+                    <summary>Чи можна користуватися сайтом з телефону?</summary>
+                    <p>Так, звісно</p>
+                </details>
+            </section>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>StudyFlow 2026</p>
+</footer>
+
+<script src="./js/main.js"></script>
+</body>
+</html>

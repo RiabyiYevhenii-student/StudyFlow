@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <img src="images/logo.svg" alt="Логотип StudyFlow" width="50">
+    <h1>StudyFlow</h1>
+    <nav class="desktop-nav">
+        <a href="index.html" class="active">Головна</a>
+        <a href="tasks.html">Завдання</a>
+        <a href="calendar.html">Календар</a>
+        <a href="about.html">Про сервіс</a>
+        <a href="contacts.html">Контакти</a>
+    </nav>
+    <details class="mobile-menu">
+        <summary aria-label="Меню навігації">
+            <span class="menu-icon"></span>
+        </summary>
+        <nav>
+            <a href="index.html" class="active">Головна</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="calendar.html">Календар</a>
+            <a href="about.html">Про сервіс</a>
+            <a href="contacts.html">Контакти</a>
+        </nav>
+    </details>
+    <label class="theme-switch">
+        <input type="checkbox" aria-label="Зміни колірну тему">
+        <span class="theme-icon"></span>
+    </label>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-text">
+            <p class="subtitle">Твій навчальний планувальник</p>
+            <h2>Плануй своє навчання із StudyFlow</h2>
+            <p>StudyFlow допоможе зберегти навчальні завдання та не забути про дедлайни</p>
+            <a href="tasks.html" class="button">Перейти до завдань</a>
+        </div>
+        <img src="images/planner.svg" alt="Приклад навчального планувальника">
+    </section>
+
+    <section>
+        <h2>Можливості нашого сервісу</h2>
+        <div class="features">
+            <article class="card">
+                <span class="card-number">01</span>
+                <h3>Завдання</h3>
+                <p>Створюй список навчальних завдань з різних предметів.</p>
+            </article>
+
+            <article class="card">
+            <span class="card-number">02</span>
+            <h3>Календар</h3>
+            <p>Переглядай дедлайни та плануй свій навчальний час.</p>
+            </article>
+
+            <article class="card">
+            <span class="card-number">03</span>
+            <h3>Пріоритети</h3>
+            <p>Визначай, які завдання потрібно виконати в першу чергу.</p>
+            </article>
+
+            <article class="card">
+            <span class="card-number">04</span>
+            <h3>Прогрес</h3>
+            <p>Відстежуй виконання своїх навчальних завдань.</p>
+            </article>
+        </div>
+    </section>
+
+    <section>
+        <h2>Мій навчальний прогрес</h2>
+        <p>Приклад статистики навчальних завдань</p>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-number">2</span>
+                <p>Усього завдань</p>
+            </div>
+
+            <div class="stat">
+                <span class="stat-number completed">0</span>
+                <p>Виконано</p>
+            </div>
+            <div class="stat">
+                <span class="stat-number">2</span>
+                <p>Залишилось</p>
+            </div>
+        </div>
+
+        <div class="progress-box">
+            <h3>Прогрес виконання</h3>
+            <progress value="0" max="2">0%</progress>
+            <p>Виконано 0 з 2 завдань</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>StudyFlow 2026</p>
+</footer>
+
+<script src="./js/main.js"></script>
+</body>
+</html>
