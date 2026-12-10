@@ -29,3 +29,19 @@ if (moreButton) {
         }
     });
 }
+
+const themeSwitch = document.querySelector('.theme-switch input');
+if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.classList.add('dark-theme');
+    themeSwitch.checked = true;
+}
+themeSwitch.addEventListener('change', function () {
+    if (themeSwitch.checked) {
+        document.documentElement.classList.add('dark-theme');
+        localStorage.setItem('theme', 'dark');
+    }else{
+        document.documentElement.classList.remove('dark-theme');
+        localStorage.setItem('theme', 'light');
+    }
+});
+

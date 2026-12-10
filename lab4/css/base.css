@@ -78,7 +78,7 @@ input, select, textarea, button{
 }
 
 
-:root:has(.theme-switch input:checked){
+:root.dark-theme{
     --primary: #93C5FD;
     --primary-hover: #BFDBFE;
     --background: #0F172F;
