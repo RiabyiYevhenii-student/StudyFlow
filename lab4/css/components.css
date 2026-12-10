@@ -545,3 +545,14 @@ button.button{
 .theme-switch input:checked + .theme-icon::before{
     content: "☀";
 }
+
+.study-tip{
+    background-color: var(--white);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 24px;
+    font-size: 14px;
+}
