@@ -556,3 +556,14 @@ button.button{
     margin-top: 24px;
     font-size: 14px;
 }
+
+#current-date{
+    font-size: 14px;
+    margin-top: 5px;
+    color: var(--muted);
+}
+
+#more-text{
+    margin-top: 20px;
+    color: var(--muted);
+}

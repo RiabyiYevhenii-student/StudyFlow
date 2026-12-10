@@ -9,3 +9,23 @@ const tip = document.createElement("p");
 tip.textContent ="Порада: плануйте свої завдання заздалегідь!";
 tip.classList.add('study-tip');
 main.append(tip);
+
+const currentDate = document.getElementById('current-date');
+const today = new Date();
+
+currentDate.textContent = today.toLocaleDateString('uk-UA', {day:"numeric", month:"long", year:"numeric"});
+
+const moreButton = document.getElementById('more-button');
+const moreText = document.getElementById('more-text');
+
+if (moreButton) {
+    moreButton.addEventListener('click', function () {
+        if(moreText.hidden){
+            moreText.hidden = false;
+            moreButton.textContent = 'Показати менше';
+        } else{
+            moreText.hidden = true;
+            moreButton.textContent="Показати більше";
+        }
+    });
+}
