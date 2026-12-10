@@ -360,8 +360,9 @@ function addCalendarTasks(cell, date){
         link.textContent = item.name;
 
         if (item.priority === "high"){
+            cell.classList.remove("deadline-day");
             cell.classList.add("deadline-high");
-        } else{
+        } else if (!cell.classList.contains("deadline-high")){
             cell.classList.add("deadline-day");
         }
 
