@@ -69,3 +69,64 @@ document.addEventListener('keydown', function (event) {
     }
     document.documentElement.style.fontSize = fontSize + 'px';
 });
+
+const contactForm = document.getElementById('contact-form');
+if(contactForm) {
+    contactForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById('name');
+        const email = document.getElementById('email');
+        const message = document.getElementById('message');
+        const topic = document.getElementById('topic');
+        const consent = document.getElementById('consent');
+        const result = document.getElementById('form-result');
+
+        let isValid = true;
+        const errors = document.querySelectorAll('.form-error');
+        errors.forEach(function (error) {
+            error.textContent ="";
+        });
+        const fields = contactForm.querySelectorAll('.invalid');
+        fields.forEach(function (field) {
+            field.classList.remove('invalid');
+        });
+        result.textContent = "";
+        if(name.value.trim().length < 3){
+            showError(name,"Ім'я повинно містити мінімум 3 символи.");
+            isValid = false;
+        }
+        if(!email.value.includes('@') || !email.validity.valid || !email.value.split("@")[1].includes('.')) {
+            showError(email, "Введіть коректну електронну адресу.");
+            isValid = false;
+        }
+        if (topic.value.trim() ===""){
+            showError(topic, "Введіть тему повідомлення.");
+            isValid = false;
+        }
+        if (message.value.trim().length < 10){
+            showError(message,"Повідомлення повинно містити мінімум 10 символів.");
+            isValid = false;
+        }
+        if(!consent.checked){
+            showError(consent, "Необхідно підтвердити згоду.");
+            isValid = false;
+        }
+        if(isValid){
+            console.log("Ім'я", name.value);
+            console.log("Email", email.value);
+            console.log("Повідомлення", message.value);
+            console.log("Тема", topic.value);
+            console.log("Згода", consent.checked);
+
+            contactForm.reset();
+            result.textContent = "Форма успішно надіслана!";
+        }
+    });
+}
+
+function showError(field, text) {
+    field.classList.add('invalid');
+    const error = document.getElementById(field.id+ "-error");
+    error.textContent = text;
+}

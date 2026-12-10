@@ -567,3 +567,21 @@ button.button{
     margin-top: 20px;
     color: var(--muted);
 }
+
+.form-error{
+    display:block;
+    color: var(--error);
+    font-size: 0.875rem;
+    margin-top: 4px;
+}
+
+form .invalid{
+    border-color: var(--error);
+    outline: 1px solid var(--error);
+}
+
+#form-result{
+    color: var(--success);
+    font-weight: bold;
+    margin-top: 16px;
+}

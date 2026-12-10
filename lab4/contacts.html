@@ -43,33 +43,40 @@
         <section class="panel">
             <h3>Написати повідомлення</h3>
 
-            <form>
+            <form id="contact-form" novalidate>
                 <p>
                     <label for="name">Ваше ім'я:</label>
                     <input type="text" id="name" name="name" placeholder="Введіть своє ім'я" required>
+                    <small class="form-error" id="name-error"></small>
                 </p>
+
 
                 <p>
                     <label for="email">Електронна пошта:</label>
                     <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                    <small class="form-error" id="email-error"></small>
                 </p>
 
                 <p>
                     <label for="topic">Тема повідомлення:</label>
                     <input type="text" id="topic" name="topic" placeholder="Коротко про ваше питання" required>
+                    <small class="form-error" id="topic-error"></small>
                 </p>
 
                 <p>
                     <label for="message">Повідомлення:</label>
                     <textarea id="message" name="message" rows="5" minlength="10" maxlength="1000" placeholder="Напишіть ваше повідомлення" required></textarea>
                     <small class="muted">Від 10 до 1000 символів.</small>
+                    <small class="form-error" id="message-error"></small>
                 </p>
 
                 <div class="consent">
                     <input type="checkbox" id="consent" name="consent" required>
                     <label for="consent">Погоджуюсь на обробку введених даних</label>
                 </div>
+                <small class="form-error" id="consent-error"></small>
                 <button type="submit" class="button">Надіслати</button>
+                <p id="form-result"></p>
             </form>
             <p class="form-note">На даному етапі форма працює лише у демонстраційному режимі</p>
         </section>
