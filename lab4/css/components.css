@@ -5,7 +5,7 @@ nav a{
     transition: background-color 0.2s, color 0.2s;
 }
 
-nav a:hover{
+nav a.nav-hover{
     background-color: #EFF6FF;
     color: var(--primary);
     text-decoration: none;
@@ -465,7 +465,7 @@ button.button{
 }
 
 :root.dark-theme{
-    nav a:hover,
+    nav a.nav-hover,
     nav a.active,
     .mobile-menu[open] summary,
     .calendar th,

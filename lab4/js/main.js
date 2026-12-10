@@ -45,3 +45,27 @@ themeSwitch.addEventListener('change', function () {
     }
 });
 
+const navLinks = document.querySelectorAll('nav a');
+navLinks.forEach(function (link) {
+    link.addEventListener('mouseenter', function () {
+        link.classList.add('nav-hover');
+    });
+    link.addEventListener('mouseleave', function () {
+        link.classList.remove('nav-hover');
+    });
+});
+
+let fontSize = 16;
+document.addEventListener('keydown', function (event) {
+    if (event.target.matches("input, textarea, select")) {
+        return;
+    }
+    if(event.key ==="ArrowUp" && fontSize <24) {
+        fontSize++;
+        event.preventDefault();
+    } else if (event.key ==="ArrowDown" && fontSize > 12) {
+        fontSize--;
+        event.preventDefault();
+    }
+    document.documentElement.style.fontSize = fontSize + 'px';
+});
