@@ -72,7 +72,28 @@
         </section>
 
         <section class="panel">
-            <h3>Список Завдань</h3>
+            <h3>Список завдань</h3>
+
+            <div class="task-filters">
+                <input type="text" id="task-search" placeholder="Пошук завдань..." aria-label="Пошук завдань">
+                <select id="status-filter" aria-label="Статус завдання">
+                    <option value="all">Усі завдання</option>
+                    <option value="active">Не виконані</option>
+                    <option value="completed">Виконані</option>
+                </select>
+
+                <select id="priority-filter" aria-label="Пріоритет завдання">
+                    <option value="all">Усі пріоритети</option>
+                    <option value="normal">Звичайний</option>
+                    <option value="high">Високий</option>
+                </select>
+
+                <select id="task-sort" aria-label="Сортування завдань">
+                    <option value="default">За додаванням</option>
+                    <option value="nearest">Найближчий дедлайн</option>
+                    <option value="latest">Найпізніший дедлайн</option>
+                </select>
+            </div>
             <p class="muted" id="empty-tasks">Поки що завдань немає.</p>
             <div id="task-list"></div>
         </section>

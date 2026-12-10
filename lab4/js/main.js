@@ -135,6 +135,11 @@ const taskForm = document.getElementById('task-form');
 const taskList = document.getElementById('task-list');
 const emptyTask = document.getElementById('empty-tasks');
 
+const taskSearch = document.getElementById('task-search');
+const statusFilter = document.getElementById('status-filter');
+const priorityFilter = document.getElementById('priority-filter');
+const taskSort = document.getElementById('task-sort');
+
 let tasks =[];
 if(localStorage.getItem('tasks')){
     tasks = JSON.parse(localStorage.getItem('tasks'));
@@ -155,7 +160,7 @@ if(taskForm){
         const newTask = {id: Date.now(), name: name, subject: subject, date: date, priority: priority, completed: false};
         tasks.push(newTask);
         saveTasks();
-        addTask(newTask);
+        renderTasks();
         taskForm.reset();
     });
 }
@@ -223,6 +228,7 @@ function addTask(taskData) {
             completeButton.textContent="Відновити";
         }
         saveTasks();
+        renderTasks();
     });
 
     deleteButton.addEventListener('click', function () {
@@ -230,10 +236,7 @@ function addTask(taskData) {
             return item.id !== taskData.id;
         });
         saveTasks();
-        task.remove();
-        if (taskList.children.length === 0) {
-            emptyTask.hidden = false;
-        }
+        renderTasks();
     });
 
     buttons.append(completeButton, deleteButton);
@@ -248,7 +251,55 @@ function saveTasks(){
 }
 
 if (taskList){
-    tasks.forEach(function (item) {
+    taskSearch.addEventListener("input", renderTasks);
+    statusFilter.addEventListener("change", renderTasks);
+    priorityFilter.addEventListener("change", renderTasks);
+    taskSort.addEventListener("change", renderTasks);
+    renderTasks();
+}
+
+function renderTasks(){
+    taskList.innerHTML = '';
+    let filteredTasks = tasks.slice();
+    const search = taskSearch.value.toLowerCase().trim();
+
+    filteredTasks = filteredTasks.filter(function (item) {
+        return item.name.toLowerCase().includes(search) || item.subject.toLowerCase().includes(search);
+    });
+    if (statusFilter.value === "active"){
+        filteredTasks = filteredTasks.filter(function (item) {
+            return !item.completed;
+        });
+    } else if( statusFilter.value === "completed"){
+        filteredTasks = filteredTasks.filter(function (item) {
+            return item.completed;
+        });
+    }
+
+    if (priorityFilter.value !== "all"){
+        filteredTasks = filteredTasks.filter(function (item) {
+            return item.priority === priorityFilter.value;
+        });
+    }
+
+    if(taskSort.value === "nearest"){
+        filteredTasks.sort(function(a, b){
+            return new Date(a.date) - new Date(b.date);
+        });
+    } else if (taskSort.value === "latest"){
+        filteredTasks.sort(function(a, b){
+            return new Date(b.date) - new Date(a.date);
+        });
+    }
+    emptyTask.hidden = false;
+
+    if (tasks.length ===0){
+        emptyTask.textContent = 'Поки що завдань немає.';
+    } else {
+        emptyTask.textContent = 'Завдань не знайдено';
+    }
+
+    filteredTasks.forEach(function (item) {
         addTask(item);
     });
 }

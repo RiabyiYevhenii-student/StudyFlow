@@ -612,3 +612,25 @@ form .invalid{
 .task-completed .task-status{
     color: var(--success);
 }
+
+.task-filters{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task-filters input,
+.task-filters select{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--white);
+    color: var(--text);
+}
+@media (max-width: 700px){
+    .task-filters{
+        grid-template-columns: 1fr;
+    }
+}
