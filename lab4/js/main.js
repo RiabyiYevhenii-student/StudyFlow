@@ -147,6 +147,11 @@ const taskSearch = document.getElementById('task-search');
 const statusFilter = document.getElementById('status-filter');
 const priorityFilter = document.getElementById('priority-filter');
 const taskSort = document.getElementById('task-sort');
+const taskFormTitle = document.getElementById('task-form-title');
+const taskSubmit = document.getElementById('task-submit');
+const cancelEdit = document.getElementById('cancel-edit');
+
+let editingTaskId=null;
 
 let tasks =[];
 if(localStorage.getItem('tasks')){
@@ -161,15 +166,28 @@ if(taskForm){
         const subject = document.getElementById('subject').value.trim();
         const date = document.getElementById('date').value;
         const priority = document.getElementById('priority').value;
+        const notes = document.getElementById('notes').value.trim();
 
         if (name==="" || subject==="" || date===""){
             return;
         }
-        const newTask = {id: Date.now(), name: name, subject: subject, date: date, priority: priority, completed: false};
-        tasks.push(newTask);
-        saveTasks();
-        renderTasks();
-        taskForm.reset();
+
+        if(editingTaskId===null){
+            const newTask ={id: Date.now(), name:name, subject:subject, date:date, priority:priority, notes:notes, completed:false};
+            tasks.push(newTask);
+        } else{
+            const editedTask = tasks.find(function (item) {
+                return item.id === editingTaskId;
+            });
+            if(editedTask){editedTask.name =name; editedTask.subject=subject; editedTask.date=date; editedTask.priority=priority; editedTask.notes=notes;}
+        }
+        saveTasks()
+        renderTasks()
+        resetTaskForm()
+
+        });
+    cancelEdit.addEventListener('click', function () {
+        resetTaskForm();
     });
 }
 
@@ -206,6 +224,13 @@ function addTask(taskData) {
     info.append(priorityText, status);
     task.append(title, subjectText, deadline, info);
 
+    if (taskData.notes){
+        const notesText = document.createElement('p');
+        notesText.classList.add('task-notes');
+        notesText.textContent="Нотатки: " + taskData.notes;
+        task.append(notesText);
+    }
+
     const buttons = document.createElement("div");
     buttons.classList.add('task-buttons');
 
@@ -216,6 +241,13 @@ function addTask(taskData) {
     const deleteButton = document.createElement('button');
     deleteButton.textContent ="Видалити";
     deleteButton.classList.add('delete-button');
+
+    const editButton = document.createElement('button');
+    editButton.textContent="Редагувати";
+    editButton.classList.add('edit-button');
+    editButton.addEventListener('click', function () {
+        editTask(taskData);
+    });
 
     if (taskData.completed){
         task.classList.add('task-completed');
@@ -240,14 +272,21 @@ function addTask(taskData) {
     });
 
     deleteButton.addEventListener('click', function () {
-        tasks = tasks.filter(function (item) {
+        const confirmed =confirm("Ви впевнені, що хочете видалити завдання?");
+        if (!confirmed) {
+            return;
+        }
+        tasks =tasks.filter(function (item) {
             return item.id !== taskData.id;
         });
+        if(editingTaskId === taskData.id){
+            resetTaskForm();
+        }
         saveTasks();
         renderTasks();
     });
 
-    buttons.append(completeButton, deleteButton);
+    buttons.append(completeButton, editButton, deleteButton);
     task.append(buttons);
 
     taskList.append(task);
@@ -497,3 +536,26 @@ function renderStats(){
     progressText.textContent = "Виконано "+ completed + " з " + total + " завдань (" +percent + "%)";
 }
 renderStats();
+
+function editTask(taskData){
+    editingTaskId = taskData.id;
+
+    document.getElementById("name").value = taskData.name;
+    document.getElementById("subject").value = taskData.subject;
+    document.getElementById("priority").value = taskData.priority;
+    document.getElementById("date").value = taskData.date;
+    document.getElementById("notes").value = taskData.notes || "";
+
+    taskFormTitle.textContent = "Редагувати завдання";
+    taskSubmit.textContent="Зберегти зміни";
+    cancelEdit.hidden = false;
+    taskFormTitle.scrollIntoView({behavior: "smooth"});
+}
+
+function resetTaskForm(){
+    editingTaskId = null;
+    taskForm.reset()
+    taskFormTitle.textContent="Додати нове завдання"
+    taskSubmit.textContent="Додати";
+    cancelEdit.hidden = true;
+}

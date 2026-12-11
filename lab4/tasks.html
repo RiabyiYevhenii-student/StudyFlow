@@ -44,7 +44,7 @@
 
     <div class="tasks-layout">
         <section class="panel">
-            <h3>Додати нове завдання</h3>
+            <h3 id ="task-form-title">Додати нове завдання</h3>
             <form id="task-form">
                 <p>
                     <label for="name">Назва завдання:</label>
@@ -68,8 +68,14 @@
                         <option value="high">Високий</option>
                     </select>
                 </p>
-
-                <button type="submit" class="button">Додати</button>
+                <p>
+                    <label for ="notes">Нотатки:</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Додаткова інформація про завдання"></textarea>
+                </p>
+                <div class="form-buttons">
+                    <button type="submit" class="button" id="task-submit">Додати</button>
+                    <button type="button" class="cancel-button" id="cancel-edit" hidden>Скасувати</button>
+                </div>
             </form>
         </section>
 
