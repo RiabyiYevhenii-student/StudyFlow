@@ -377,6 +377,12 @@ const todayMonth = document.getElementById('today-month');
 let currentMonth = today.getMonth();
 let currentYear = today.getFullYear();
 
+let selectedDate="";
+
+const selectedDayTitle = document.getElementById('selected-day-title');
+const selectedDayTasks = document.getElementById('selected-day-tasks');
+const addDayTask = document.getElementById('add-day-task');
+
 function renderCalendar(){
     calendarBody.innerHTML = '';
     const firstDay = new Date(currentYear, currentMonth, 1);
@@ -403,6 +409,17 @@ function renderCalendar(){
                 }
                 const date = currentYear+ "-" + String(currentMonth +1).padStart(2, "0")+"-"+String(day).padStart(2, "0");
                 addCalendarTasks(cell, date);
+
+                cell.classList.add("calendar-day");
+                if(date===selectedDate){
+                    cell.classList.add("selected-day");
+                }
+                cell.addEventListener('click', function () {
+                    selectedDate = date;
+                    renderCalendar();
+                    renderSelectedDay(date);
+                });
+
                 day++;
             }
             row.append(cell);
@@ -422,6 +439,9 @@ function addCalendarTasks(cell, date){
         const link = document.createElement('a');
         link.href="tasks.html";
         link.textContent = item.name;
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+        });
 
         if (item.priority === "high"){
             cell.classList.remove("deadline-day");
@@ -457,7 +477,11 @@ if (calendarBody){
     todayMonth.addEventListener('click', function(){
         currentMonth=today.getMonth();
         currentYear=today.getFullYear();
+
+        selectedDate = currentYear + "-" + String(currentMonth + 1).padStart(2, "0")+"-"+String(today.getDate()).padStart(2, "0");
+
         renderCalendar();
+        renderSelectedDay(selectedDate);
     });
     renderCalendar();
 }
@@ -666,3 +690,68 @@ function renderAttention(){
     });
 }
 renderAttention();
+
+function renderSelectedDay(date){
+    if (!selectedDayTasks){
+        return;
+    }
+
+    const day = new Date(date+"T00:00:00");
+    selectedDayTitle.textContent = "Завдання на " + day.toLocaleDateString("uk-UA", {day:'numeric', month:'long', year:'numeric'});
+    selectedDayTasks.innerHTML="";
+    addDayTask.href="tasks.html?date="+date;
+    const dayTasks = tasks.filter(function (item) {
+        return item.date===date;
+    });
+
+    if(dayTasks.length === 0){
+        const message = document.createElement('p');
+        message.classList.add("muted")
+        message.textContent="На цей день завдань немає."
+        selectedDayTasks.append(message);
+    }
+
+    dayTasks.forEach(function (item) {
+        const card = document.createElement('article');
+        card.classList.add("selected-task");
+
+        const title = document.createElement('h3');
+        title.textContent = item.name;
+
+        const subject = document.createElement('p');
+        subject.textContent = "Предмет: " +item.subject;
+
+        const urgency = createUrgency(item);
+
+        const editLink = document.createElement('a');
+        editLink.href = "tasks.html?edit="+item.id;
+        editLink.textContent = "Редагувати завдання";
+
+        card.append(title, subject, urgency, editLink);
+        selectedDayTasks.append(card);
+    });
+}
+
+if (calendarBody){
+    selectedDate = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0")+"-"+String(today.getDate()).padStart(2, "0");
+    renderCalendar();
+    renderSelectedDay(selectedDate);
+}
+
+if(taskForm){
+    const params = new URLSearchParams(window.location.search);
+    const selectedTaskDate = params.get("date")
+    const editId = params.get("edit");
+
+    if(selectedTaskDate){
+        document.getElementById("date").value=selectedTaskDate;
+    }
+    if(editId){
+        const selectedTask = tasks.find(function (item) {
+            return item.id === Number(editId);
+        });
+        if(selectedTask){
+            editTask(selectedTask);
+        }
+    }
+}
