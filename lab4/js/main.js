@@ -222,6 +222,23 @@ function addTask(taskData) {
     status.textContent = "Не виконано";
 
     info.append(priorityText, status);
+
+    if(!taskData.completed){
+        const urgency = createUrgency(taskData);
+        info.append(urgency, status);
+    }
+    const daysLeft = getDaysLeft(taskData.date);
+
+    if(taskData.completed){
+        task.classList.add('task-finished');
+    } else if(daysLeft<0){
+        task.classList.add('task-overdue');
+    } else if(daysLeft===0){
+        task.classList.add('task-today');
+    } else if(daysLeft <=3){
+        task.classList.add('task-soon');
+    }
+
     task.append(title, subjectText, deadline, info);
 
     if (taskData.notes){
@@ -558,4 +575,38 @@ function resetTaskForm(){
     taskFormTitle.textContent="Додати нове завдання"
     taskSubmit.textContent="Додати";
     cancelEdit.hidden = true;
+}
+
+function getDaysLeft(date){
+    const deadline = new Date(date+"T00:00:00");
+    const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const difference = deadline - todayDate;
+    return Math.round(difference/(1000*60*60*24));
+}
+
+function createUrgency(taskData){
+    const urgency = document.createElement('span');
+    urgency.classList.add('urgency');
+    const daysLeft = getDaysLeft(taskData.date);
+
+    if(taskData.completed){
+        urgency.textContent="Завдання виконано"
+        urgency.classList.add('urgency-completed');
+    } else if(daysLeft < 0){
+        urgency.textContent ="Прострочено, днів: " + Math.abs(daysLeft);
+        urgency.classList.add('urgency-overdue');
+    } else if(daysLeft ===0){
+        urgency.textContent="Дедлайн сьогодні";
+        urgency.classList.add('urgency-today');
+    } else if(daysLeft ===1){
+        urgency.textContent="Дедлайн завтра";
+        urgency.classList.add('urgency-soon');
+    } else if(daysLeft <=3){
+        urgency.textContent="Залишилось днів: " +daysLeft;
+        urgency.classList.add('urgency-soon');
+    } else{
+        urgency.textContent="Залишилось днів: " +daysLeft;
+        urgency.classList.add('urgency-normal');
+    }
+    return urgency;
 }
