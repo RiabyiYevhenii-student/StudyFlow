@@ -80,12 +80,14 @@ document.addEventListener('keydown', function (event) {
 
 const contactForm = document.getElementById('contact-form');
 if(contactForm) {
-    emailjs.init({
-        publicKey: "4BwdG_n98zdD7vrH2",
-        limitRate: {
-            throttle: 10000,
-        }
-    });
+    if(typeof emailjs !=="undefined") {
+        emailjs.init({
+            publicKey: "4BwdG_n98zdD7vrH2",
+            limitRate: {
+                throttle: 10000,
+            }
+        });
+    }
     contactForm.addEventListener('submit', function (event) {
         event.preventDefault();
 
@@ -127,6 +129,12 @@ if(contactForm) {
             isValid = false;
         }
         if(isValid){
+            if (typeof emailjs === 'undefined'){
+                result.textContent ="Сервіс надсилання повідомлень недоступний.";
+                result.classList.add('send-error');
+                showToast("Перевірте підключення до Інтернету.", "error");
+                return;
+            }
             const submitButton = contactForm.querySelector('button[type="submit"]');
 
             submitButton.disabled = true;
@@ -178,8 +186,17 @@ const cancelEdit = document.getElementById('cancel-edit');
 let editingTaskId=null;
 
 let tasks =[];
-if(localStorage.getItem('tasks')){
-    tasks = JSON.parse(localStorage.getItem('tasks'));
+
+try{
+    const savedTasks = localStorage.getItem('tasks');
+    if(savedTasks){
+        const parsedTasks = JSON.parse(savedTasks);
+        if(Array.isArray(parsedTasks)){
+            tasks = parsedTasks;
+        }
+    }
+} catch(error){
+    console.error("Помилка завантаження завдань:", error);
 }
 
 if(taskForm){
@@ -508,7 +525,6 @@ if (calendarBody){
         renderCalendar();
         renderSelectedDay(selectedDate);
     });
-    renderCalendar();
 }
 
 function renderDeadline(){
@@ -631,6 +647,7 @@ function resetTaskForm(){
     taskFormTitle.textContent="Додати нове завдання"
     taskSubmit.textContent="Додати";
     cancelEdit.hidden = true;
+    window.history.replaceState(null, "", "tasks.html")
 }
 
 function getDaysLeft(date){
@@ -781,15 +798,17 @@ if(taskForm){
     }
 }
 
-function showToast(message,type){
-    const oldToast= document.querySelector('.toast');
-    if(oldToast){
+function showToast(message,type) {
+    const oldToast = document.querySelector('.toast');
+    if (oldToast) {
         oldToast.remove();
     }
 
     const toast = document.createElement('div');
-    toast.classList.add("toast", "toast-"+type);
+    toast.classList.add("toast", "toast-" + type);
     toast.textContent = message;
     document.body.append(toast);
-    setTimeout(function(){toast.remove();}, 3000);
+    setTimeout(function () {
+        toast.remove();
+    }, 3000);
 }

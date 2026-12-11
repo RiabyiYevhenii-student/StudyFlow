@@ -796,18 +796,6 @@ form .invalid{
     color: #86EFAC;
 }
 
-.task.task-finished{
-    border-left-color: #16A34A;
-}
-.task-info .urgency-completed{
-    background-color: #DCFCE7;
-    color: #15803D;
-}
-:root.dark-theme .task-info .urgency-completed{
-    background-color: #14532D;
-    color: #86EFAC;
-}
-
 .task-completed .task-status{
     background-color: #DCFCE7;
     color: #15803D;
