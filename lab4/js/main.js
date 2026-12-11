@@ -529,6 +529,7 @@ function renderStats(){
     const totalTasks = document.getElementById('total-tasks');
     const completedTasks = document.getElementById('completed-tasks');
     const remainingTasks = document.getElementById('remaining-tasks');
+    const overdueTasks = document.getElementById('overdue-tasks');
     const taskProgress = document.getElementById('task-progress');
     const progressText = document.getElementById('progress-text');
 
@@ -540,6 +541,11 @@ function renderStats(){
     const completed = tasks.filter(function (item) {
         return item.completed;
     }).length;
+
+    const overdue = tasks.filter(function (item) {
+        return !item.completed && getDaysLeft(item.date) < 0;
+    }).length;
+
     const remaining = total - completed;
     let percent = 0;
     if(total >0){
@@ -549,6 +555,7 @@ function renderStats(){
     totalTasks.textContent = total;
     completedTasks.textContent = completed;
     remainingTasks.textContent = remaining;
+    overdueTasks.textContent = overdue;
     taskProgress.value = percent;
     progressText.textContent = "Виконано "+ completed + " з " + total + " завдань (" +percent + "%)";
 }
@@ -610,3 +617,52 @@ function createUrgency(taskData){
     }
     return urgency;
 }
+
+function renderAttention(){
+    const attentionList = document.getElementById('attention-list');
+    if(!attentionList){
+        return;
+    }
+    attentionList.innerHTML = '';
+
+    let urgentTasks = tasks.filter(function (item) {
+        return !item.completed && getDaysLeft(item.date) <= 3;
+    });
+
+    urgentTasks.sort(function (a,b) {
+        return new Date(a.date) - new Date(b.date);
+    });
+
+    urgentTasks = urgentTasks.slice(0,5);
+    if(urgentTasks.length === 0){
+        const message = document.createElement('p');
+        message.classList.add("muted")
+        message.textContent="Термінових завдань немає."
+        attentionList.append(message)
+    }
+
+    urgentTasks.forEach(function (item) {
+        const card = document.createElement('article');
+        card.classList.add('panel', "attention-item");
+
+        const title = document.createElement('h3');
+        title.textContent = item.name;
+
+        const subject = document.createElement('p');
+        subject.textContent = "Предмет: "+item.subject;
+
+        const urgency = createUrgency(item)
+        const daysLeft = getDaysLeft(item.date);
+
+        if(daysLeft < 0){
+            card.classList.add('task-overdue');
+        } else if(daysLeft===0){
+            card.classList.add('task-today');
+        } else{
+            card.classList.remove('task-soon');
+        }
+        card.append(title, subject, urgency);
+        attentionList.append(card);
+    });
+}
+renderAttention();

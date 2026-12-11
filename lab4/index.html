@@ -92,6 +92,10 @@
                 <p>Виконано</p>
             </div>
             <div class="stat">
+                <span class="stat-number overdue" id="overdue-tasks">0</span>
+                <p>Прострочено</p>
+            </div>
+            <div class="stat">
                 <span class="stat-number" id="remaining-tasks">0</span>
                 <p>Залишилось</p>
             </div>
@@ -101,6 +105,17 @@
             <progress id="task-progress" value="0" max="100">0%</progress>
             <p id="progress-text">Виконано 0 з 0 завдань</p>
         </div>
+    </section>
+    <section>
+        <h2>Потребують уваги</h2>
+        <p>Завдання, які необхідно виконати найближчим часом</p>
+        <div id="attention-list" class="attention-list"></div>
+        <a href="tasks.html" class="button">Переглянути всі завдання</a>
+    </section>
+    <section>
+        <h2>Найближчі дедлайни</h2>
+        <div class="deadline-list" id="deadline-list"></div>
+        <a href="calendar.html" class="button">Перейти до календаря</a>
     </section>
 </main>
 
