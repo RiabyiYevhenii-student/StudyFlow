@@ -175,11 +175,15 @@ if(taskForm){
         if(editingTaskId===null){
             const newTask ={id: Date.now(), name:name, subject:subject, date:date, priority:priority, notes:notes, completed:false};
             tasks.push(newTask);
+            showToast("Завдання успішно додано!", "success");
         } else{
             const editedTask = tasks.find(function (item) {
                 return item.id === editingTaskId;
             });
-            if(editedTask){editedTask.name =name; editedTask.subject=subject; editedTask.date=date; editedTask.priority=priority; editedTask.notes=notes;}
+            if(editedTask){editedTask.name =name; editedTask.subject=subject; editedTask.date=date; editedTask.priority=priority; editedTask.notes=notes;
+                showToast("Зміни успішно збережено!", "success")
+            }
+
         }
         saveTasks()
         renderTasks()
@@ -275,14 +279,10 @@ function addTask(taskData) {
     completeButton.addEventListener('click', function () {
         if (taskData.completed) {
             taskData.completed = false;
-            task.classList.remove('task-completed');
-            status.textContent = 'Не виконано';
-            completeButton.textContent = "Виконано";
+            showToast("Завдання відновлено!", "info")
         } else{
             taskData.completed = true;
-            task.classList.add('task-completed');
-            status.textContent="Виконано";
-            completeButton.textContent="Відновити";
+            showToast("Завдання виконано!", "success")
         }
         saveTasks();
         renderTasks();
@@ -301,6 +301,7 @@ function addTask(taskData) {
         }
         saveTasks();
         renderTasks();
+        showToast("Завдання видалено.", "error")
     });
 
     buttons.append(completeButton, editButton, deleteButton);
@@ -754,4 +755,17 @@ if(taskForm){
             editTask(selectedTask);
         }
     }
+}
+
+function showToast(message,type){
+    const oldToast= document.querySelector('.toast');
+    if(oldToast){
+        oldToast.remove();
+    }
+
+    const toast = document.createElement('div');
+    toast.classList.add("toast", "toast-"+type);
+    toast.textContent = message;
+    document.body.append(toast);
+    setTimeout(function(){toast.remove();}, 3000);
 }
