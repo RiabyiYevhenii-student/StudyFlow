@@ -80,6 +80,12 @@ document.addEventListener('keydown', function (event) {
 
 const contactForm = document.getElementById('contact-form');
 if(contactForm) {
+    emailjs.init({
+        publicKey: "4BwdG_n98zdD7vrH2",
+        limitRate: {
+            throttle: 10000,
+        }
+    });
     contactForm.addEventListener('submit', function (event) {
         event.preventDefault();
 
@@ -121,14 +127,32 @@ if(contactForm) {
             isValid = false;
         }
         if(isValid){
-            console.log("Ім'я", name.value);
-            console.log("Email", email.value);
-            console.log("Повідомлення", message.value);
-            console.log("Тема", topic.value);
-            console.log("Згода", consent.checked);
+            const submitButton = contactForm.querySelector('button[type="submit"]');
 
-            contactForm.reset();
-            result.textContent = "Форма успішно надіслана!";
+            submitButton.disabled = true;
+            submitButton.textContent="Надсилання...";
+
+            const emailData ={
+                name: name.value.trim(),
+                email: email.value.trim(),
+                title: topic.value.trim(),
+                message: message.value.trim(),
+                time:new Date().toLocaleString("uk-UA"),
+            };
+            emailjs.send("service_studyflow", "template_dhfp06p", emailData).then(function () {contactForm.reset();
+                result.textContent = "Форма успішно надіслана!";
+                result.classList.remove('send-error');
+
+                showToast("Повідомлення успішно надіслано!", "success");
+            }).catch(function (error) {
+                console.error("EmailJS:", error);
+                result.textContent = "Не вдалося надіслати повідомлення. Спробуйте ще раз.";
+                result.classList.add('send-error');
+                showToast("Помилка надсилання повідомлення!", "error")
+            }).finally(function () {
+                submitButton.disabled = false;
+                submitButton.textContent="Надіслати";
+            });
         }
     });
 }

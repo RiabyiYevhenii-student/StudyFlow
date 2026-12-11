@@ -74,13 +74,13 @@
 
                 <div class="consent">
                     <input type="checkbox" id="consent" name="consent" required>
-                    <label for="consent">Погоджуюсь на обробку введених даних</label>
+                    <label for="consent">Погоджуюсь на обробку та передачу введених даних через EmailJS для отримання відповіді</label>
                 </div>
                 <small class="form-error" id="consent-error"></small>
                 <button type="submit" class="button">Надіслати</button>
                 <p id="form-result"></p>
             </form>
-            <p class="form-note">На даному етапі форма працює лише у демонстраційному режимі</p>
+            <p class="form-note">Повідомлення надсилаються на електрону пошту команди StudyFlow через сервіс EmailJS</p>
         </section>
         <div>
             <section class="panel">
@@ -120,7 +120,7 @@
     <p>StudyFlow 2026</p>
     <p id="current-date"></p>
 </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 <script src="./js/main.js"></script>
 </body>
 </html>
