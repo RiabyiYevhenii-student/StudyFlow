@@ -229,7 +229,7 @@ function addTask(taskData) {
 
     if(!taskData.completed){
         const urgency = createUrgency(taskData);
-        info.append(urgency, status);
+        info.append(urgency);
     }
     const daysLeft = getDaysLeft(taskData.date);
 
@@ -684,7 +684,7 @@ function renderAttention(){
         } else if(daysLeft===0){
             card.classList.add('task-today');
         } else{
-            card.classList.remove('task-soon');
+            card.classList.add('task-soon');
         }
         card.append(title, subject, urgency);
         attentionList.append(card);

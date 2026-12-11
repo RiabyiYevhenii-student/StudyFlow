@@ -713,7 +713,7 @@ form .invalid{
     transition: background-color 0.2s;
 }
 .task-buttons .edit-button:hover{
-    background-color: #BFBFBF;
+    background-color: #BFDBFE;
 }
 
 :root.dark-theme .task-buttons .edit-button{
@@ -751,7 +751,7 @@ form .invalid{
 }
 
 .urgency-completed{
-    background-color: #DCEAFE;
+    background-color: #DCFCE7;
     color: #15803D;
 }
 
